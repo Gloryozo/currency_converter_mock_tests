@@ -1,73 +1,102 @@
-# React + TypeScript + Vite
+# Currency Converter Mock Tests
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This workspace contains:
 
-Currently, two official plugins are available:
+- A Vite + React frontend in `currencytest/`
+- An Express + TypeScript backend in `currencytest/server/`
+- Backend route/controller/unit tests using Vitest and Supertest
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Project Structure
 
-## React Compiler
+- `src/` — frontend app
+- `server/index.ts` — Express app entrypoint
+- `server/routes/currencyRoutes.ts` — API route definitions
+- `server/controllers/currencyController.ts` — request validation and response logic
+- `server/tests/` — backend tests
+- `server/test.rest` — REST Client request example
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requirements
 
-## Expanding the ESLint configuration
+- Node.js 18+
+- npm
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+From the project root:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+From the server folder:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd server
+npm install
 ```
+
+## Run Frontend
+
+From `currencytest/`:
+
+```bash
+npm run dev
+```
+
+## Run Backend
+
+From `currencytest/server/`:
+
+```bash
+npm run dev
+```
+
+Server runs on `http://localhost:3000` by default.
+
+## Run Tests (Backend)
+
+From `currencytest/server/`:
+
+```bash
+npm test
+```
+
+Run one test file:
+
+```bash
+npm test -- tests/currencyRoutes.test.ts
+```
+
+## API
+
+### POST `/api/convert/amount`
+
+Request body:
+
+```json
+{
+  "amount": 100,
+  "from": "USD",
+  "to": "EUR"
+}
+```
+
+Success response (`200`):
+
+```json
+{
+  "amount": 90
+}
+```
+
+Validation notes:
+
+- `from` and `to` are required
+- Currency codes must be 3-letter uppercase (e.g., `USD`, `EUR`)
+- `amount` must be a finite number greater than zero
+
+## REST Client Example
+
+Use [server/test.rest](server/test.rest) in VS Code REST Client.
+
+Make sure backend server is running before sending request.
